@@ -1,5 +1,5 @@
 🌡️ Arduino Thermometer with Hygrometer (OLED)
-- An Arduino project that measures temperature and humidity using a DHT11 sensor and displays the results on an OLED screen (SSD1306) in real time.
+An Arduino project that measures temperature and humidity using a DHT11 sensor and displays the results on an OLED screen (SSD1306) in real time.
 
 📌 Features
 - Real-time temperature and humidity readings
