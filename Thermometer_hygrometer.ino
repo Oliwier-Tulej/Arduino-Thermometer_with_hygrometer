@@ -3,6 +3,16 @@
 #include <Adafruit_SSD1306.h>
 #include <DHT11.h>
 
+// Temperature icon (8x8)
+const unsigned char temp_icon [] PROGMEM = {
+  0x18, 0x3C, 0x3C, 0x18, 0x18, 0x7E, 0x7E, 0x3C
+};
+
+// Humidity icon (8x8)
+const unsigned char hum_icon [] PROGMEM = {
+  0x18, 0x18, 0x3C, 0x3C, 0x7E, 0x7E, 0x3C, 0x18
+};
+
 // DHT11
 DHT11 dht11(4);
 
@@ -52,8 +62,13 @@ void loop()
   }
 
   display.println("Thermometer DHT11");
-  display.print("Temperature: "); display.print(temperature); display.println(" C");
-  display.print("Humidity: "); display.print(humidity); display.println(" %");
 
+  display.drawBitmap(0, 16, temp_icon, 8, 8, WHITE); display.setCursor(12, 16);
+  display.print("Temperature: "); display.print(temperature); display.println("C");
+
+  display.drawBitmap(0, 32, hum_icon, 8, 8, WHITE); display.setCursor(12, 32);
+  display.print("Humidity: "); display.print(humidity); display.println("%");
+
+  //display.invertDisplay(true);
   display.display();
 }
