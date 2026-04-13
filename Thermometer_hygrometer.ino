@@ -19,7 +19,7 @@ void setup()
   if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { 
     while(free)
     {
-      Serial.println(F("Blad inicjalizacji OLED"));
+      Serial.println(F("OLED Error"));
       delay(2000);
     }
   }
@@ -44,16 +44,16 @@ void loop()
 
   if (chk != 0)
   {
-    Serial.print("BLAD: ");
+    Serial.print("Error: ");
     Serial.println(chk);
-    display.print("BLAD: ");
+    display.print("Error: ");
     display.println(chk);
     return;
   }
 
-  display.println("Termometr DHT11");
-  display.print("Temperatura: "); display.print(temperature); display.println(" C");
-  display.print("Wilgotnosc: "); display.print(humidity); display.println(" %");
+  display.println("Thermometer DHT11");
+  display.print("Temperature: "); display.print(temperature); display.println(" C");
+  display.print("Humidity: "); display.print(humidity); display.println(" %");
 
   display.display();
 }
